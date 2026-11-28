@@ -2,7 +2,7 @@
 
 A multiple-choice quiz on **C programming** and **AIML basics**, built with plain HTML, CSS and JavaScript.
 
-# Live Demo - 
+# Live Demo - https://rashityagi2448-pixel.github.io/BrainByte/
 
 ## Features
 - 10 multiple-choice questions, including code-snippet questions
