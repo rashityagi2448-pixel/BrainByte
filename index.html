@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrainByte – C &amp; AIML Quiz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+
+  <main class="app">
+    <header class="brand">
+      <div class="logo">
+        <svg viewBox="0 0 32 32" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="7" y="7" width="18" height="18" rx="4"/><path d="M12 12h3v3h-3zM17 17h3v3h-3zM3 12h4M3 20h4M25 12h4M25 20h4M12 3v4M20 3v4M12 25v4M20 25v4"/>
+        </svg>
+        <span>BrainByte</span>
+      </div>
+      <button id="soundBtn" class="icon-btn" aria-label="Turn sound off" title="Sound">
+        <svg id="soundOn" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <svg id="soundOff" class="hidden" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+    </header>
+
+    <!-- Start -->
+    <section id="start" class="screen">
+      <h1>Test your <span class="grad">C &amp; AIML</span> skills</h1>
+      <p class="lead">10 quick questions. Instant feedback. Build a streak and beat your best score.</p>
+      <ul class="chips">
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg>C programming</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/></svg>AIML basics</li>
+        <li><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Streaks</li>
+      </ul>
+      <button id="startBtn" class="btn primary big">Start quiz</button>
+      <p class="best" id="bestLine"></p>
+    </section>
+
+    <!-- Quiz -->
+    <section id="quiz" class="screen hidden">
+      <div class="top">
+        <span id="counter">Question 1 of 10</span>
+        <span class="pill streak" id="streakPill" title="Correct answers in a row">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b id="streak">0</b>
+        </span>
+        <span class="pill" id="scoreLive">Score 0</span>
+      </div>
+      <div class="bar" role="progressbar" aria-label="Quiz progress"><div id="barFill"></div></div>
+      <h2 id="question"></h2>
+      <pre id="code" class="code hidden"></pre>
+      <div id="options" class="options"></div>
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <div class="nav">
+        <button id="prevBtn" class="btn">Previous</button>
+        <button id="nextBtn" class="btn primary" disabled>Next</button>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section id="result" class="screen hidden">
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120" class="ring" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle id="ringFg" cx="60" cy="60" r="52" class="ring-fg"/>
+        </svg>
+        <div class="ring-text"><span id="finalNum">0</span><small id="finalOf"></small></div>
+      </div>
+      <h1 id="finalTitle"></h1>
+      <p id="message" class="lead"></p>
+      <ul id="review" class="review"></ul>
+      <button id="restartBtn" class="btn primary big">Play again</button>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
